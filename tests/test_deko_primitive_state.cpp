@@ -25,7 +25,7 @@ TEST(deko_car_reflection_and_legacy_course_policy_are_preserved) {
         auto car=primitive_state(flags,true,false,frontend,false,true);
         CHECK(car.reflection); CHECK(!car.sphere); CHECK(!car.depth_write); CHECK(!car.skip);
         auto decal=primitive_state(scene::kAlphaBlend,true,false,frontend,false,true);
-        CHECK(!decal.depth_write);
+        CHECK(decal.depth_write==frontend);
     }
     CHECK(primitive_state(scene::kMultiplyDest,true,false,false,false,false).skip);
     CHECK(primitive_state(scene::kAlphaOnly,false,true,true,false,false).skip);

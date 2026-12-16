@@ -31,7 +31,7 @@ inline PrimitiveState primitive_state(u32 flags,bool textured,bool sphere_maps,b
     }
     state.transparent=state.depth_only || state.blend!=NativeBlend::Opaque;
     state.depth_write=!sky && !(flags&scene::kNoDepthWrite) && !state.reflection &&
-        ((frontend && sphere_maps) || !car || state.blend==NativeBlend::Opaque);
+        (frontend || !car || state.blend==NativeBlend::Opaque);
     if(state.depth_only) { state.blend=NativeBlend::Opaque; state.depth_write=!sky && !(flags&scene::kNoDepthWrite); }
     return state;
 }
